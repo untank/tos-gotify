@@ -1,0 +1,181 @@
+[zh-cn]
+name = "Gotify"
+auth = "明日晴"
+descript = "面向 TOS 7 的自托管推送通知服务。"
+release_note = "3.2.0-1：TOS Docker 正式版。"
+important = "MIT License，源码：https://github.com/gotify/server"
+
+[zh-hk]
+name = "Gotify"
+auth = "明日晴"
+descript = "面向 TOS 7 的自託管推送通知服務。"
+release_note = "3.2.0-1：TOS Docker 正式版。"
+important = "MIT License，原始碼：https://github.com/gotify/server"
+
+[en-us]
+name = "Gotify"
+auth = "明日晴"
+descript = "Self-hosted push notification server for TOS 7."
+release_note = "3.2.0-1: TOS Docker release."
+important = "MIT License, source: https://github.com/gotify/server"
+
+[ko-kr]
+name = "Gotify"
+auth = "明日晴"
+descript = "Self-hosted push notification server for TOS 7."
+release_note = "3.2.0-1: TOS Docker release."
+important = "MIT License, source: https://github.com/gotify/server"
+
+[ja-jp]
+name = "Gotify"
+auth = "明日晴"
+descript = "Self-hosted push notification server for TOS 7."
+release_note = "3.2.0-1: TOS Docker release."
+important = "MIT License, source: https://github.com/gotify/server"
+
+[de-de]
+name = "Gotify"
+auth = "明日晴"
+descript = "Self-hosted push notification server for TOS 7."
+release_note = "3.2.0-1: TOS Docker release."
+important = "MIT License, source: https://github.com/gotify/server"
+
+[fr-fr]
+name = "Gotify"
+auth = "明日晴"
+descript = "Self-hosted push notification server for TOS 7."
+release_note = "3.2.0-1: TOS Docker release."
+important = "MIT License, source: https://github.com/gotify/server"
+
+[it-it]
+name = "Gotify"
+auth = "明日晴"
+descript = "Self-hosted push notification server for TOS 7."
+release_note = "3.2.0-1: TOS Docker release."
+important = "MIT License, source: https://github.com/gotify/server"
+
+[es-es]
+name = "Gotify"
+auth = "明日晴"
+descript = "Self-hosted push notification server for TOS 7."
+release_note = "3.2.0-1: TOS Docker release."
+important = "MIT License, source: https://github.com/gotify/server"
+
+[hu-hu]
+name = "Gotify"
+auth = "明日晴"
+descript = "Self-hosted push notification server for TOS 7."
+release_note = "3.2.0-1: TOS Docker release."
+important = "MIT License, source: https://github.com/gotify/server"
+
+[pl-pl]
+name = "Gotify"
+auth = "明日晴"
+descript = "Self-hosted push notification server for TOS 7."
+release_note = "3.2.0-1: TOS Docker release."
+important = "MIT License, source: https://github.com/gotify/server"
+
+[tr-tr]
+name = "Gotify"
+auth = "明日晴"
+descript = "Self-hosted push notification server for TOS 7."
+release_note = "3.2.0-1: TOS Docker release."
+important = "MIT License, source: https://github.com/gotify/server"
+
+[ru-ru]
+name = "Gotify"
+auth = "明日晴"
+descript = "Self-hosted push notification server for TOS 7."
+release_note = "3.2.0-1: TOS Docker release."
+important = "MIT License, source: https://github.com/gotify/server"
+
+[pt-pt]
+name = "Gotify"
+auth = "明日晴"
+descript = "Self-hosted push notification server for TOS 7."
+release_note = "3.2.0-1: TOS Docker release."
+important = "MIT License, source: https://github.com/gotify/server"
+
+[cs-cz]
+name = "Gotify"
+auth = "明日晴"
+descript = "Self-hosted push notification server for TOS 7."
+release_note = "3.2.0-1: TOS Docker release."
+important = "MIT License, source: https://github.com/gotify/server"
+
+[da-dk]
+name = "Gotify"
+auth = "明日晴"
+descript = "Self-hosted push notification server for TOS 7."
+release_note = "3.2.0-1: TOS Docker release."
+important = "MIT License, source: https://github.com/gotify/server"
+
+[nl-nl]
+name = "Gotify"
+auth = "明日晴"
+descript = "Self-hosted push notification server for TOS 7."
+release_note = "3.2.0-1: TOS Docker release."
+important = "MIT License, source: https://github.com/gotify/server"
+
+[nb-no]
+name = "Gotify"
+auth = "明日晴"
+descript = "Self-hosted push notification server for TOS 7."
+release_note = "3.2.0-1: TOS Docker release."
+important = "MIT License, source: https://github.com/gotify/server"
+
+[sv-se]
+name = "Gotify"
+auth = "明日晴"
+descript = "Self-hosted push notification server for TOS 7."
+release_note = "3.2.0-1: TOS Docker release."
+important = "MIT License, source: https://github.com/gotify/server"
+
+[el-gr]
+name = "Gotify"
+auth = "明日晴"
+descript = "Self-hosted push notification server for TOS 7."
+release_note = "3.2.0-1: TOS Docker release."
+important = "MIT License, source: https://github.com/gotify/server"
+
+[ro-ro]
+name = "Gotify"
+auth = "明日晴"
+descript = "Self-hosted push notification server for TOS 7."
+release_note = "3.2.0-1: TOS Docker release."
+important = "MIT License, source: https://github.com/gotify/server"
+
+[th-th]
+name = "Gotify"
+auth = "明日晴"
+descript = "Self-hosted push notification server for TOS 7."
+release_note = "3.2.0-1: TOS Docker release."
+important = "MIT License, source: https://github.com/gotify/server"
+
+[vi-vn]
+name = "Gotify"
+auth = "明日晴"
+descript = "Self-hosted push notification server for TOS 7."
+release_note = "3.2.0-1: TOS Docker release."
+important = "MIT License, source: https://github.com/gotify/server"
+
+[id-id]
+name = "Gotify"
+auth = "明日晴"
+descript = "Self-hosted push notification server for TOS 7."
+release_note = "3.2.0-1: TOS Docker release."
+important = "MIT License, source: https://github.com/gotify/server"
+
+[ar-sa]
+name = "Gotify"
+auth = "明日晴"
+descript = "Self-hosted push notification server for TOS 7."
+release_note = "3.2.0-1: TOS Docker release."
+important = "MIT License, source: https://github.com/gotify/server"
+
+[he-il]
+name = "Gotify"
+auth = "明日晴"
+descript = "Self-hosted push notification server for TOS 7."
+release_note = "3.2.0-1: TOS Docker release."
+important = "MIT License, source: https://github.com/gotify/server"
