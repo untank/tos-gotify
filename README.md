@@ -1,7 +1,7 @@
 # Gotify for TOS 7 · Docker application
 
 TOS 7 Docker application package for [Gotify](https://gotify.net/)
-3.2.0 (package version `3.2.0-1`). App Center installs it through DockerEngine
+3.2.0 (package version `3.2.0-2`). App Center installs it through DockerEngine
 and runs the upstream `gotify/server:3.2.0` image.
 
 ## What it does
