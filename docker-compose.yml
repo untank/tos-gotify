@@ -1,4 +1,27 @@
 services:
+  gotify-init:
+    image: gotify/server:3.2.0
+    container_name: gotify-init
+    restart: "no"
+    user: "0:0"
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        set -e
+        mkdir -p /app/data
+        chmod 700 /app/data
+        chown -R 1000:1000 /app/data
+        if [ ! -f /app/data/gotify.db ]; then
+          PASS="$$(head -c 24 /dev/urandom | base64 | tr -d '\n')"
+          printf '%s\n' "$$PASS" > /app/data/initial_admin_password
+          chmod 600 /app/data/initial_admin_password
+          chown 1000:1000 /app/data/initial_admin_password
+        fi
+    cap_drop: ["ALL"]
+    cap_add: ["CHOWN", "FOWNER", "DAC_OVERRIDE"]
+    volumes:
+      - /Volume1/DockerAppData/gotify/data:/app/data
+
   gotify:
     image: gotify/server:3.2.0
     container_name: gotify
@@ -6,17 +29,29 @@ services:
     ports:
       - "18082:8080"
     user: "1000:1000"
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        set -e
+        umask 077
+        if [ -f /app/data/initial_admin_password ]; then
+          export GOTIFY_DEFAULTUSER_PASS="$$(cat /app/data/initial_admin_password)"
+        fi
+        exec /app/gotify-app
     environment:
       - TZ=Asia/Shanghai
       - GOTIFY_SERVER_PORT=8080
     volumes:
       - /Volume1/DockerAppData/gotify/data:/app/data
+    depends_on:
+      gotify-init:
+        condition: service_completed_successfully
     healthcheck:
       test: ["CMD-SHELL", "curl --fail http://localhost:8080/health || exit 1"]
       interval: 10s
       timeout: 5s
       retries: 3
-      start_period: 10s
+      start_period: 30s
 
 x-app-meta:
   web:

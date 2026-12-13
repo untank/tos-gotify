@@ -65,8 +65,10 @@ if cfg.get('compose_project') != appid:
     raise SystemExit('config.ini: compose_project must equal id')
 if cfg.get('user') != appid:
     raise SystemExit('config.ini: user must equal id')
-if not re.fullmatch(r'\d+(\.\d+){0,2}(-[0-9A-Za-z.]+)?', str(cfg.get('version', ''))):
+if not re.fullmatch(r'\d+(\.\d+){0,3}(-[0-9A-Za-z.]+)?', str(cfg.get('version', ''))):
     raise SystemExit('config.ini: version must look like 3.0.0 or 3.0.0-1')
+if cfg.get('relation') != ['docker', 'DockerEngine']:
+    raise SystemExit("config.ini: relation must be ['docker', 'DockerEngine']")
 if not isinstance(cfg.get('category'), list) or not cfg['category']:
     raise SystemExit('config.ini: category must be a non-empty list')
 if not os.path.isfile(f'{appid}.svg'):
@@ -83,6 +85,8 @@ if raw.startswith(b'\xef\xbb\xbf'):
     raise SystemExit('app.lang: UTF-8 BOM is not allowed')
 if b'\r\n' in raw:
     raise SystemExit('app.lang: CRLF is not allowed')
+if b';' in raw:
+    raise SystemExit('app.lang: semicolon (;) is not allowed')
 cp = configparser.ConfigParser(interpolation=None, strict=False)
 cp.read_string(raw.decode('utf-8'))
 expected = ['zh-cn','zh-hk','en-us','ko-kr','ja-jp','de-de','fr-fr','it-it',
@@ -159,28 +163,61 @@ except ImportError:
     raise SystemExit(0)
 doc = yaml.safe_load(open('docker-compose.yml', encoding='utf-8'))
 services = doc.get('services')
-if not isinstance(services, dict) or set(services) != {'gotify'}:
-    raise SystemExit('compose: expected exactly one service maildev')
+expected_services = {'gotify-init', 'gotify'}
+if not isinstance(services, dict) or set(services) != expected_services:
+    raise SystemExit('compose: expected services gotify-init and gotify')
+
+for name, svc in services.items():
+    if svc.get('image') != 'gotify/server:3.2.0':
+        raise SystemExit(f'compose: {name} image must be gotify/server:3.2.0')
+    if not svc.get('user'):
+        raise SystemExit(f'compose: {name} has no user')
+    if name != 'gotify-init':
+        if 'healthcheck' not in svc:
+            raise SystemExit(f'compose: {name} healthcheck is required')
+        if svc.get('restart') != 'unless-stopped':
+            raise SystemExit(f'compose: {name} restart must be unless-stopped')
+    if svc.get('privileged') or svc.get('network_mode') == 'host' or 'build' in svc:
+        raise SystemExit(f'compose: {name} privileged/host-network/build is prohibited')
+
+init = services['gotify-init']
+if init.get('container_name') != 'gotify-init':
+    raise SystemExit('compose: gotify-init container_name must be gotify-init')
+if init.get('user') != '0:0':
+    raise SystemExit('compose: gotify-init user must be 0:0')
+if init.get('restart') != 'no':
+    raise SystemExit("compose: gotify-init restart must be 'no'")
+if 'healthcheck' in init:
+    raise SystemExit('compose: gotify-init must not have a healthcheck')
+if '/Volume1/DockerAppData/gotify/data:/app/data' not in (init.get('volumes') or []):
+    raise SystemExit('compose: gotify-init data volume is required')
+if 'ALL' not in (init.get('cap_drop') or []):
+    raise SystemExit('compose: gotify-init must drop all capabilities')
+for cap in ('CHOWN', 'FOWNER', 'DAC_OVERRIDE'):
+    if cap not in (init.get('cap_add') or []):
+        raise SystemExit(f'compose: gotify-init must add {cap}')
+if 'initial_admin_password' not in str(init.get('command') or ''):
+    raise SystemExit('compose: gotify-init must generate initial_admin_password')
+
 svc = services['gotify']
-if svc.get('image') != 'gotify/server:3.2.0':
-    raise SystemExit('compose: image must be maildev/maildev:3.0.0')
 if svc.get('container_name') != 'gotify':
     raise SystemExit('compose: container_name must be gotify')
-if svc.get('restart') != 'unless-stopped':
-    raise SystemExit('compose: restart must be unless-stopped')
 if svc.get('user') != '1000:1000':
     raise SystemExit('compose: user must be 1000:1000')
 if '/Volume1/DockerAppData/gotify/data:/app/data' not in (svc.get('volumes') or []):
     raise SystemExit('compose: gotify data volume is required')
 if 'GOTIFY_SERVER_PORT=8080' not in (svc.get('environment') or []):
     raise SystemExit('compose: GOTIFY_SERVER_PORT=8080 is required')
+if 'GOTIFY_DEFAULTUSER_PASS' not in str(svc.get('command') or ''):
+    raise SystemExit('compose: gotify must read GOTIFY_DEFAULTUSER_PASS')
 ports = svc.get('ports') or []
 if '18082:8080' not in ports:
     raise SystemExit('compose: ports must include 18082:8080')
 if 'healthcheck' not in svc:
     raise SystemExit('compose: healthcheck is required')
-if 'privileged' in svc or svc.get('network_mode') == 'host' or 'build' in svc:
-    raise SystemExit('compose: privileged/host-network/build is prohibited')
+dep = (svc.get('depends_on') or {}).get('gotify-init') or {}
+if dep.get('condition') != 'service_completed_successfully':
+    raise SystemExit('compose: gotify must depend on gotify-init completion')
 meta = (doc.get('x-app-meta') or {}).get('web') or {}
 if meta.get('port') != 18082 or meta.get('protocol') != 'http':
     raise SystemExit('compose: x-app-meta.web must be 18082/http')
